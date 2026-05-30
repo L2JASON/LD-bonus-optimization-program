@@ -1,0 +1,497 @@
+:root {
+    --bg-color: #0b1120;
+    --bg-secondary: #111827;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-1: #3b82f6; /* Blue */
+    --accent-2: #8b5cf6; /* Purple */
+    --accent-3: #10b981; /* Green */
+    --accent-4: #f43f5e; /* Rose */
+    --glass-bg: rgba(30, 41, 59, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glow: 0 0 20px rgba(59, 130, 246, 0.5);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+code {
+    font-family: 'Fira Code', monospace;
+    background: rgba(0,0,0,0.3);
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+/* Background Canvas */
+#bg-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Typography & Layout */
+.section {
+    padding: 100px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.dark-section {
+    background: linear-gradient(180deg, var(--bg-color) 0%, var(--bg-secondary) 100%);
+    box-shadow: 0 0 50px rgba(0,0,0,0.5) inset;
+    border-radius: 30px;
+    margin: 50px auto;
+}
+
+.section-title {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.section-desc {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    margin-bottom: 4rem;
+}
+
+.highlight {
+    background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+}
+
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    padding: 3rem 4rem;
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    transform: translateY(0);
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--accent-1);
+    border-radius: 50px;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+}
+
+.glitch {
+    font-size: 4rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    position: relative;
+    text-shadow: var(--glow);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+}
+
+.scroll-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.scroll-btn:hover {
+    transform: scale(1.05);
+    box-shadow: var(--glow);
+}
+
+/* Section 1: Pipeline */
+.pipeline-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+}
+
+.phase-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2.5rem;
+    position: relative;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    z-index: 2;
+}
+
+.phase-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border-color: var(--accent-1);
+}
+
+.phase-number {
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    font-size: 5rem;
+    font-weight: 800;
+    color: rgba(255,255,255,0.05);
+    z-index: -1;
+}
+
+.phase-icon {
+    color: var(--accent-1);
+    margin-bottom: 1.5rem;
+}
+
+.phase-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+.phase-card ul {
+    list-style: none;
+}
+
+.phase-card ul li {
+    margin-bottom: 0.8rem;
+    padding-left: 1.5rem;
+    position: relative;
+    color: var(--text-secondary);
+}
+
+.phase-card ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent-2);
+}
+
+.connector {
+    height: 50px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent-1), var(--accent-2));
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+@media (min-width: 900px) {
+    .pipeline-container {
+        flex-direction: row;
+        gap: 2rem;
+    }
+    .connector {
+        height: 2px;
+        width: 50px;
+        background: linear-gradient(to right, var(--accent-1), var(--accent-2));
+        margin: auto 0;
+    }
+}
+
+/* Section 2: Data Structures Grid */
+.ds-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.ds-card {
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid var(--glass-border);
+    border-top: 4px solid var(--accent);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.ds-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.ds-header {
+    padding: 1.5rem;
+    background: rgba(255,255,255,0.03);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.ds-phase {
+    font-size: 0.8rem;
+    background: rgba(255,255,255,0.1);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+}
+
+.ds-body {
+    padding: 1.5rem;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.9rem;
+}
+
+.code-line {
+    margin-bottom: 0.8rem;
+    position: relative;
+}
+
+.code-line .type { color: var(--accent-1); }
+.code-line .comment { color: var(--text-secondary); }
+
+.highlight-line {
+    background: rgba(244, 63, 94, 0.1);
+    padding: 0.5rem;
+    border-left: 3px solid var(--accent-4);
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+}
+
+.tooltip {
+    display: none;
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--accent-4);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    z-index: 10;
+}
+
+.highlight-line:hover .tooltip {
+    display: block;
+    animation: fadeIn 0.2s ease;
+}
+
+/* Section 3: Algorithms */
+.algo-showcase {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+}
+
+.algo-item {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    background: var(--glass-bg);
+    padding: 3rem;
+    border-radius: 24px;
+    border: 1px solid var(--glass-border);
+}
+
+.algo-item.reverse {
+    flex-direction: row-reverse;
+}
+
+.algo-visual {
+    flex: 1;
+    min-height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0,0,0,0.3);
+    border-radius: 16px;
+    padding: 2rem;
+    border: 1px dashed rgba(255,255,255,0.2);
+}
+
+.algo-content {
+    flex: 1;
+}
+
+.algo-content h3 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.algo-content h3 span {
+    font-size: 1.2rem;
+    color: var(--accent-1);
+    font-weight: 400;
+}
+
+.algo-content p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+/* Visuals inside Algorithms */
+.bitwise-visual {
+    flex-direction: column;
+    font-family: 'Fira Code', monospace;
+    font-size: 1.5rem;
+    color: var(--accent-3);
+    text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+.spin {
+    transform-origin: 50px 50px;
+    animation: spin 4s linear infinite;
+}
+
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+.bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 1rem;
+    height: 150px;
+    width: 100%;
+}
+
+.bar {
+    flex: 1;
+    border-radius: 8px 8px 0 0;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    transition: height 0.5s ease;
+}
+
+.bar span {
+    position: absolute;
+    bottom: -25px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.8rem;
+    color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+    .algo-item, .algo-item.reverse {
+        flex-direction: column;
+        gap: 2rem;
+    }
+}
+
+/* Section 4: Functions Accordion */
+.func-accordion {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.func-group {
+    margin-bottom: 1rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.accordion-btn {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: none;
+    padding: 1.5rem 2rem;
+    color: white;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    transition: background 0.3s ease;
+}
+
+.accordion-btn:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out;
+    background: rgba(0,0,0,0.2);
+}
+
+.func-list {
+    padding: 1.5rem 2rem;
+    list-style: none;
+}
+
+.func-list li {
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px dashed rgba(255,255,255,0.1);
+}
+
+.func-list li:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.func-list strong {
+    color: var(--accent-2);
+    font-family: 'Fira Code', monospace;
+}
+
+footer {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-secondary);
+    border-top: 1px solid var(--glass-border);
+    margin-top: 5rem;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}

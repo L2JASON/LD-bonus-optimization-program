@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logic Minimization Architecture</title>
+    <meta name="description" content="A 4-Phase pipeline architecture for Logic Minimization to prevent memory explosion and redundant search.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+    <!-- Background Canvas for Particles -->
+    <canvas id="bg-canvas"></canvas>
+
+    <header class="hero">
+        <div class="glass-panel">
+            <div class="hero-badge">Architecture Overview</div>
+            <h1 class="glitch" data-text="Logic Minimization Core">Logic Minimization Core</h1>
+            <p class="subtitle">메모리 폭발과 중복 탐색을 방지하기 위한 <strong>4단계(Phase) 파이프라인</strong> 구조</p>
+            <a href="#pipeline" class="scroll-btn">
+                <span>Explore Architecture</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Section 1: Pipeline Architecture -->
+        <section id="pipeline" class="section">
+            <h2 class="section-title">1. System Architecture <span class="highlight">Pipeline</span></h2>
+            
+            <div class="pipeline-container">
+                <!-- Phase 1 -->
+                <div class="phase-card phase-1">
+                    <div class="phase-number">01</div>
+                    <div class="phase-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                    </div>
+                    <h3>비트 연산 기반 주항(PI) 유도</h3>
+                    <ul>
+                        <li>Minterm/Don't Care 비트 마스크 변환</li>
+                        <li>인접 그룹 XOR 연산 (1비트 차이 결합)</li>
+                        <li>모든 가능한 Prime Implicant 도출</li>
+                    </ul>
+                </div>
+
+                <div class="connector"></div>
+
+                <!-- Phase 2 -->
+                <div class="phase-card phase-2">
+                    <div class="phase-number">02</div>
+                    <div class="phase-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                    </div>
+                    <h3>주항 표(PI Chart) 한계 축소</h3>
+                    <ul>
+                        <li>2차원 논리 표(Row: PI, Col: Minterm) 구성</li>
+                        <li>필수 주항(EPI) 추출</li>
+                        <li>Row/Column Dominance 적용 → <strong>Cyclic Core</strong> 압축</li>
+                    </ul>
+                </div>
+
+                <div class="connector"></div>
+
+                <!-- Phase 3 -->
+                <div class="phase-card phase-3">
+                    <div class="phase-number">03</div>
+                    <div class="phase-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M6 9l6-6 6 6M6 15l6 6 6-6"/></svg>
+                    </div>
+                    <h3>Algorithm X 기반 타겟팅 DFS</h3>
+                    <ul>
+                        <li>분기 한정법(Branch and Bound) 백트래킹</li>
+                        <li>순열 중복 완벽 차단</li>
+                        <li><strong>MRV 휴리스틱:</strong> 가장 제약 심한 열 고정 타겟팅</li>
+                    </ul>
+                </div>
+
+                <div class="connector"></div>
+
+                <!-- Phase 4 -->
+                <div class="phase-card phase-4">
+                    <div class="phase-number">04</div>
+                    <div class="phase-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    </div>
+                    <h3>3단계 비용 필터링 & 포매팅</h3>
+                    <ul>
+                        <li>하드웨어 Cost 계산</li>
+                        <li>Product 수 → Literal 수 → Inverter 수 (3단계 정렬)</li>
+                        <li>대수적 문자열(예: <code>x1x2'x3</code>) 포매팅</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Data Structures -->
+        <section id="data-structures" class="section dark-section">
+            <h2 class="section-title">2. 핵심 <span class="highlight">Data Structures</span></h2>
+            <p class="section-desc">알고리즘 단계별 수명 주기가 섞이는 것을 방지하기 위한 엄격한 구조체 분리 설계</p>
+            
+            <div class="ds-grid">
+                <!-- DS 1 -->
+                <div class="ds-card" style="--accent: var(--accent-1);">
+                    <div class="ds-header">
+                        <h4>CombinedTerm</h4>
+                        <span class="ds-phase">Phase 1</span>
+                    </div>
+                    <div class="ds-body">
+                        <div class="code-line"><span class="type">uint</span> value <span class="comment">// 항의 이진수 값</span></div>
+                        <div class="code-line"><span class="type">uint</span> mask <span class="comment">// Don't Care 비트 마스크</span></div>
+                        <div class="code-line"><span class="type">vector&lt;int&gt;</span> minterms <span class="comment">// 원본 최소항 목록</span></div>
+                        <div class="code-line"><span class="type">bool</span> is_combined <span class="comment">// 결합 여부 (false시 PI)</span></div>
+                    </div>
+                </div>
+
+                <!-- DS 2 -->
+                <div class="ds-card" style="--accent: var(--accent-2);">
+                    <div class="ds-header">
+                        <h4>PrimeImplicantRow</h4>
+                        <span class="ds-phase">Phase 2~3</span>
+                    </div>
+                    <div class="ds-body">
+                        <div class="code-line"><span class="type">uint</span> value, mask</div>
+                        <div class="code-line"><span class="type">vector&lt;int&gt;</span> covered_minterms</div>
+                        <div class="code-line highlight-line">
+                            <span class="type">bool</span> is_deleted
+                            <div class="tooltip">[핵심 독립 플래그] 소거/배제 상태 관리</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DS 3 -->
+                <div class="ds-card" style="--accent: var(--accent-3);">
+                    <div class="ds-header">
+                        <h4>MintermColumn</h4>
+                        <span class="ds-phase">Phase 2~3</span>
+                    </div>
+                    <div class="ds-body">
+                        <div class="code-line"><span class="type">int</span> minterm_value <span class="comment">// 최소항 번호</span></div>
+                        <div class="code-line highlight-line">
+                            <span class="type">bool</span> is_covered
+                            <div class="tooltip">[핵심 독립 플래그] 탐색 경로상 커버 여부</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DS 4 -->
+                <div class="ds-card" style="--accent: var(--accent-4);">
+                    <div class="ds-header">
+                        <h4>SOPCandidate</h4>
+                        <span class="ds-phase">Phase 4</span>
+                    </div>
+                    <div class="ds-body">
+                        <div class="code-line"><span class="type">vector&lt;PI_Row&gt;</span> pis <span class="comment">// 주항 조합</span></div>
+                        <div class="code-line"><span class="type">int</span> product_count <span class="comment">// AND 게이트</span></div>
+                        <div class="code-line"><span class="type">int</span> literal_count <span class="comment">// 입력 핀</span></div>
+                        <div class="code-line"><span class="type">int</span> inverter_count <span class="comment">// NOT 게이트</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Key Algorithms -->
+        <section id="algorithms" class="section">
+            <h2 class="section-title">3. 메커니즘 <span class="highlight">Key Algorithms</span></h2>
+            
+            <div class="algo-showcase">
+                <!-- Algo 1 -->
+                <div class="algo-item">
+                    <div class="algo-visual bitwise-visual">
+                        <div class="bit-row"><code>A: 1 0 1 0</code></div>
+                        <div class="bit-row"><code>B: 1 0 0 0</code></div>
+                        <div class="bit-result"><code>^: 0 0 1 0  (popcount=1)</code></div>
+                    </div>
+                    <div class="algo-content">
+                        <h3>초고속 상태 병합 <span>Bitwise Merge</span></h3>
+                        <p>문자열 비교 대신 순수 비트 연산 활용. 캐리 오류 방지를 위해 덧셈(+) 대신 <code>A.mask | diff</code>, <code>A.value & ~new_mask</code> 사용.</p>
+                    </div>
+                </div>
+
+                <!-- Algo 2 -->
+                <div class="algo-item reverse">
+                    <div class="algo-visual x-visual">
+                        <svg viewBox="0 0 100 100" class="mrv-svg">
+                            <circle cx="50" cy="50" r="40" fill="none" stroke="var(--accent-2)" stroke-width="4" stroke-dasharray="10 5" class="spin"/>
+                            <text x="50" y="55" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">MRV</text>
+                        </svg>
+                    </div>
+                    <div class="algo-content">
+                        <h3>순환 코어 해결 <span>Exact Cover & Algorithm X</span></h3>
+                        <p>덮이지 않은 최소항 중 자신을 덮는 PI가 가장 적은 열(Target) 우선 분기. 검사 마친 후보는 즉시 <code>is_deleted = true</code> 처리하여 중복 완벽 차단.</p>
+                    </div>
+                </div>
+
+                <!-- Algo 3 -->
+                <div class="algo-item">
+                    <div class="algo-visual sort-visual">
+                        <div class="bar-chart">
+                            <div class="bar" style="height: 80%; background: var(--accent-1);"><span>Products</span></div>
+                            <div class="bar" style="height: 50%; background: var(--accent-3);"><span>Literals</span></div>
+                            <div class="bar" style="height: 30%; background: var(--accent-4);"><span>Inverters</span></div>
+                        </div>
+                    </div>
+                    <div class="algo-content">
+                        <h3>엄격한 약한 정렬 <span>Strict Weak Ordering</span></h3>
+                        <p>DFS 가지치기 시 하한선 초과(>)시에만 Cut하여 동률 최적해 보존. 3차원 연쇄 정렬을 통해 궁극의 최소 면적 회로 도출.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Internal Functions -->
+        <section id="functions" class="section dark-section">
+            <h2 class="section-title">4. 내부 <span class="highlight">Functions</span></h2>
+            
+            <div class="func-accordion">
+                <div class="func-group">
+                    <button class="accordion-btn">Phase 1: PI 유도 <span>+</span></button>
+                    <div class="accordion-content">
+                        <ul class="func-list">
+                            <li><strong>group_by_onion_count():</strong> 켜진 비트 수(popcount)에 따라 그룹화</li>
+                            <li><strong>merge_terms_generation():</strong> 인접 그룹 간 비트 연산으로 병합 항 생성</li>
+                            <li><strong>generate_all_PIs():</strong> 병합 안될 때까지 무한 반복 → 최종 <code>is_combined == false</code> PI 반환</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="func-group">
+                    <button class="accordion-btn">Phase 2: 주항 표 축소 <span>+</span></button>
+                    <div class="accordion-content">
+                        <ul class="func-list">
+                            <li><strong>reduce_pi_chart():</strong> 표 상태 변화 없을 때까지(Steady-state) 제어</li>
+                            <li><strong>find_and_extract_EPIs():</strong> 해당 열 덮는 PI가 1개인 필수 주항 편입 및 소거</li>
+                            <li><strong>apply_row_dominance():</strong> 완벽히 포함(<code>A ⊇ B</code>)시 하위 호환 행 영구 소거</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="func-group">
+                    <button class="accordion-btn">Phase 3: 백트래킹 탐색 <span>+</span></button>
+                    <div class="accordion-content">
+                        <ul class="func-list">
+                            <li><strong>solve_cyclic_core_target_dfs():</strong> Minterm 타겟팅 기반 분기 한정
+                                <ul>
+                                    <li>가지치기: 현재 비용이 최고 기록 초과 시 즉시 return</li>
+                                    <li>기저 조건: 모든 열 소거 완료 시 후보군 저장</li>
+                                    <li>타겟 분기: MRV 선정 → 백업 → 마크 → 재귀 → 복구 → 배제 마크</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="func-group">
+                    <button class="accordion-btn">Phase 4: 출력 포매팅 <span>+</span></button>
+                    <div class="accordion-content">
+                        <ul class="func-list">
+                            <li><strong>calculate_costs():</strong> mask==0 리터럴, 그중 value==0 인버터로 산출</li>
+                            <li><strong>convert_bit_to_string():</strong> 대수적 역변환. (예: <code>x1x2'x3</code>)</li>
+                            <li><strong>print_final_optimized_sops():</strong> 공동 1위 조합 모두 추출하여 콘솔 출력</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Built for Logic Minimization Optimization. Designed to scale.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
