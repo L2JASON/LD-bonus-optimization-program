@@ -6,21 +6,23 @@
     <title>Logic Minimization Architecture</title>
     <meta name="description" content="A 4-Phase pipeline architecture for Logic Minimization to prevent memory explosion and redundant search.">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;800&family=Pretendard:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 </head>
 <body>
-    <!-- Background Canvas for Particles -->
     <canvas id="bg-canvas"></canvas>
 
     <header class="hero">
-        <div class="glass-panel">
-            <div class="hero-badge">Architecture Overview</div>
+        <div class="glass-panel presentation-panel">
+            <div class="hero-badge">System Architecture Presentation</div>
             <h1 class="glitch" data-text="Logic Minimization Core">Logic Minimization Core</h1>
-            <p class="subtitle">메모리 폭발과 중복 탐색을 방지하기 위한 <strong>4단계(Phase) 파이프라인</strong> 구조</p>
+            <p class="subtitle">
+                본 프로그램은 <strong>메모리 폭발</strong>과 <strong>중복 탐색</strong>을 방지하기 위해 정교하게 설계된 <strong>4단계(Phase) 파이프라인 구조</strong>를 가집니다.<br>
+                비트 연산의 극한의 효율성과 Algorithm X 기반의 백트래킹을 결합하여 전역 최적 해를 산출합니다.
+            </p>
             <a href="#pipeline" class="scroll-btn">
-                <span>Explore Architecture</span>
+                <span>프레젠테이션 시작하기</span>
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
             </a>
         </div>
@@ -29,105 +31,107 @@
     <main>
         <!-- Section 1: Pipeline Architecture -->
         <section id="pipeline" class="section">
-            <h2 class="section-title">1. System Architecture <span class="highlight">Pipeline</span></h2>
+            <h2 class="section-title">1. 전체 프로그램 아키텍처 <span class="highlight">(System Architecture)</span></h2>
+            <p class="section-desc">논리 회로 최적화의 복잡도를 낮추기 위해 과정을 4개의 Phase로 엄격히 분리하였습니다.</p>
             
-            <div class="pipeline-container">
+            <div class="presentation-grid">
                 <!-- Phase 1 -->
-                <div class="phase-card phase-1">
-                    <div class="phase-number">01</div>
-                    <div class="phase-icon">
-                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                <div class="phase-card-large phase-1">
+                    <div class="phase-header">
+                        <div class="phase-number">Phase 1</div>
+                        <h3>비트 연산 기반 주항(PI) 유도</h3>
                     </div>
-                    <h3>비트 연산 기반 주항(PI) 유도</h3>
-                    <ul>
-                        <li>Minterm/Don't Care 비트 마스크 변환</li>
-                        <li>인접 그룹 XOR 연산 (1비트 차이 결합)</li>
-                        <li>모든 가능한 Prime Implicant 도출</li>
-                    </ul>
+                    <div class="phase-content">
+                        <p class="highlight-text">입력된 Minterm과 Don't Care를 비트 마스크(<code>value</code>, <code>mask</code>)로 변환합니다.</p>
+                        <p>인접 그룹 간 비트 XOR 연산을 통해 차이가 1비트인 항들을 결합하여 <strong>모든 가능한 주항(Prime Implicant)</strong>을 도출해냅니다. 문자열이 아닌 비트 단위의 비교를 통해 연산 속도를 극대화한 것이 특징입니다.</p>
+                    </div>
                 </div>
-
-                <div class="connector"></div>
 
                 <!-- Phase 2 -->
-                <div class="phase-card phase-2">
-                    <div class="phase-number">02</div>
-                    <div class="phase-icon">
-                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                <div class="phase-card-large phase-2">
+                    <div class="phase-header">
+                        <div class="phase-number">Phase 2</div>
+                        <h3>주항 표(PI Chart) 한계 축소</h3>
                     </div>
-                    <h3>주항 표(PI Chart) 한계 축소</h3>
-                    <ul>
-                        <li>2차원 논리 표(Row: PI, Col: Minterm) 구성</li>
-                        <li>필수 주항(EPI) 추출</li>
-                        <li>Row/Column Dominance 적용 → <strong>Cyclic Core</strong> 압축</li>
-                    </ul>
+                    <div class="phase-content">
+                        <p class="highlight-text">추출된 PI들을 행(Row)으로, Minterm들을 열(Column)로 하는 2차원 논리 표를 구성합니다.</p>
+                        <p><strong>필수 주항(EPI)</strong> 추출과 지배 규칙(Row/Column Dominance)을 반복 적용하여, 방대한 탐색 공간을 최소한의 <strong>'순환 코어(Cyclic Core)'</strong>로 획기적으로 압축합니다. 이 단계에서 불필요한 분기가 대폭 제거됩니다.</p>
+                    </div>
                 </div>
-
-                <div class="connector"></div>
 
                 <!-- Phase 3 -->
-                <div class="phase-card phase-3">
-                    <div class="phase-number">03</div>
-                    <div class="phase-icon">
-                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M6 9l6-6 6 6M6 15l6 6 6-6"/></svg>
+                <div class="phase-card-large phase-3">
+                    <div class="phase-header">
+                        <div class="phase-number">Phase 3</div>
+                        <h3>Algorithm X 기반 Minterm 타겟팅 DFS</h3>
                     </div>
-                    <h3>Algorithm X 기반 타겟팅 DFS</h3>
-                    <ul>
-                        <li>분기 한정법(Branch and Bound) 백트래킹</li>
-                        <li>순열 중복 완벽 차단</li>
-                        <li><strong>MRV 휴리스틱:</strong> 가장 제약 심한 열 고정 타겟팅</li>
-                    </ul>
+                    <div class="phase-content">
+                        <p class="highlight-text">축소된 순환 코어에 대해 분기 한정법(Branch and Bound)을 적용한 DFS 백트래킹을 수행합니다.</p>
+                        <p>행(PI) 중심의 순차 탐색이 가진 치명적인 <strong>'순열 중복'</strong> 문제를 원천 차단하기 위해, <strong>'가장 제약이 심한 Minterm 열'</strong>을 고정 타겟으로 삼는 <strong>MRV(Minimum Remaining Values) 휴리스틱</strong>을 사용합니다. 이를 통해 중복 없는 완벽한 최적화 경로 탐색이 가능합니다.</p>
+                    </div>
                 </div>
 
-                <div class="connector"></div>
-
                 <!-- Phase 4 -->
-                <div class="phase-card phase-4">
-                    <div class="phase-number">04</div>
-                    <div class="phase-icon">
-                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <div class="phase-card-large phase-4">
+                    <div class="phase-header">
+                        <div class="phase-number">Phase 4</div>
+                        <h3>3단계 비용 필터링 및 포매팅</h3>
                     </div>
-                    <h3>3단계 비용 필터링 & 포매팅</h3>
-                    <ul>
-                        <li>하드웨어 Cost 계산</li>
-                        <li>Product 수 → Literal 수 → Inverter 수 (3단계 정렬)</li>
-                        <li>대수적 문자열(예: <code>x1x2'x3</code>) 포매팅</li>
-                    </ul>
+                    <div class="phase-content">
+                        <p class="highlight-text">탐색된 유효 해들에 대해 하드웨어 구현 비용(Cost)을 계산합니다.</p>
+                        <p><strong>Product 수 → Literal 수 → Inverter 수</strong>의 3단계 정렬을 통해 전역 최적 해를 선별합니다. 이후 선별된 결과를 대수적 문자열(예: <code>x1x2'x3</code>)로 포매팅하여 사용자가 읽기 쉬운 형태로 최종 출력합니다.</p>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- Section 2: Data Structures -->
         <section id="data-structures" class="section dark-section">
-            <h2 class="section-title">2. 핵심 <span class="highlight">Data Structures</span></h2>
-            <p class="section-desc">알고리즘 단계별 수명 주기가 섞이는 것을 방지하기 위한 엄격한 구조체 분리 설계</p>
+            <h2 class="section-title">2. 핵심 데이터 구조 <span class="highlight">(Data Structures)</span></h2>
+            <div class="alert-box">
+                <strong>설계 철학:</strong> 알고리즘의 단계별 수명 주기(Life Cycle)가 섞여 버그가 발생하는 것을 원천적으로 막기 위해, 데이터 구조를 역할에 따라 엄격하게 분리했습니다.
+            </div>
             
-            <div class="ds-grid">
+            <div class="ds-grid detailed">
                 <!-- DS 1 -->
                 <div class="ds-card" style="--accent: var(--accent-1);">
                     <div class="ds-header">
-                        <h4>CombinedTerm</h4>
-                        <span class="ds-phase">Phase 1</span>
+                        <h4>① CombinedTerm</h4>
+                        <span class="ds-phase">1단계: PI 생성용</span>
                     </div>
                     <div class="ds-body">
-                        <div class="code-line"><span class="type">uint</span> value <span class="comment">// 항의 이진수 값</span></div>
-                        <div class="code-line"><span class="type">uint</span> mask <span class="comment">// Don't Care 비트 마스크</span></div>
-                        <div class="code-line"><span class="type">vector&lt;int&gt;</span> minterms <span class="comment">// 원본 최소항 목록</span></div>
-                        <div class="code-line"><span class="type">bool</span> is_combined <span class="comment">// 결합 여부 (false시 PI)</span></div>
+                        <div class="code-block">
+                            <div class="code-line"><span class="type">unsigned int</span> value;</div>
+                            <div class="desc-text">항의 이진수 값 (현재 리터럴의 상태를 나타냄)</div>
+                            
+                            <div class="code-line"><span class="type">unsigned int</span> mask;</div>
+                            <div class="desc-text">Don't Care(-) 자리를 표시하는 비트 마스크</div>
+                            
+                            <div class="code-line"><span class="type">std::vector&lt;int&gt;</span> minterms;</div>
+                            <div class="desc-text">병합 과정을 거치며 자신이 포함하게 된 원본 최소항 목록</div>
+                            
+                            <div class="code-line"><span class="type">bool</span> is_combined;</div>
+                            <div class="desc-text">다른 항과 결합했는지 여부. (1단계 종료 후 false인 항만 최종 PI로 선출됨)</div>
+                        </div>
                     </div>
                 </div>
 
                 <!-- DS 2 -->
                 <div class="ds-card" style="--accent: var(--accent-2);">
                     <div class="ds-header">
-                        <h4>PrimeImplicantRow</h4>
-                        <span class="ds-phase">Phase 2~3</span>
+                        <h4>② PrimeImplicantRow</h4>
+                        <span class="ds-phase">2~3단계: 주항 표 행 관리용</span>
                     </div>
                     <div class="ds-body">
-                        <div class="code-line"><span class="type">uint</span> value, mask</div>
-                        <div class="code-line"><span class="type">vector&lt;int&gt;</span> covered_minterms</div>
-                        <div class="code-line highlight-line">
-                            <span class="type">bool</span> is_deleted
-                            <div class="tooltip">[핵심 독립 플래그] 소거/배제 상태 관리</div>
+                        <div class="code-block">
+                            <div class="code-line"><span class="type">unsigned int</span> value, mask;</div>
+                            <div class="desc-text">CombinedTerm과 동일한 항의 정보</div>
+                            
+                            <div class="code-line"><span class="type">std::vector&lt;int&gt;</span> covered_minterms;</div>
+                            <div class="desc-text">이 주항(PI)이 덮을 수 있는 최소항들의 목록</div>
+                            
+                            <div class="code-line highlight-critical"><span class="type">bool</span> is_deleted;</div>
+                            <div class="desc-text"><strong>[핵심 독립 플래그]</strong> 표 축소 및 백트래킹 중 해당 행의 소거/배제 상태를 독립적으로 관리</div>
                         </div>
                     </div>
                 </div>
@@ -135,14 +139,16 @@
                 <!-- DS 3 -->
                 <div class="ds-card" style="--accent: var(--accent-3);">
                     <div class="ds-header">
-                        <h4>MintermColumn</h4>
-                        <span class="ds-phase">Phase 2~3</span>
+                        <h4>③ MintermColumn</h4>
+                        <span class="ds-phase">2~3단계: 주항 표 열 관리용</span>
                     </div>
                     <div class="ds-body">
-                        <div class="code-line"><span class="type">int</span> minterm_value <span class="comment">// 최소항 번호</span></div>
-                        <div class="code-line highlight-line">
-                            <span class="type">bool</span> is_covered
-                            <div class="tooltip">[핵심 독립 플래그] 탐색 경로상 커버 여부</div>
+                        <div class="code-block">
+                            <div class="code-line"><span class="type">int</span> minterm_value;</div>
+                            <div class="desc-text">최소항 번호 (Don't Care 항은 PI 생성에만 쓰이고 표에서는 제외됨)</div>
+                            
+                            <div class="code-line highlight-critical"><span class="type">bool</span> is_covered;</div>
+                            <div class="desc-text"><strong>[핵심 독립 플래그]</strong> 현재 탐색(DFS) 경로상에서 이 최소항이 어떤 주항에 의해 덮였는지 그 상태를 철저히 관리</div>
                         </div>
                     </div>
                 </div>
@@ -150,14 +156,23 @@
                 <!-- DS 4 -->
                 <div class="ds-card" style="--accent: var(--accent-4);">
                     <div class="ds-header">
-                        <h4>SOPCandidate</h4>
-                        <span class="ds-phase">Phase 4</span>
+                        <h4>④ SOPCandidate</h4>
+                        <span class="ds-phase">4단계: 비용 평가용</span>
                     </div>
                     <div class="ds-body">
-                        <div class="code-line"><span class="type">vector&lt;PI_Row&gt;</span> pis <span class="comment">// 주항 조합</span></div>
-                        <div class="code-line"><span class="type">int</span> product_count <span class="comment">// AND 게이트</span></div>
-                        <div class="code-line"><span class="type">int</span> literal_count <span class="comment">// 입력 핀</span></div>
-                        <div class="code-line"><span class="type">int</span> inverter_count <span class="comment">// NOT 게이트</span></div>
+                        <div class="code-block">
+                            <div class="code-line"><span class="type">std::vector&lt;PrimeImplicantRow&gt;</span> pis;</div>
+                            <div class="desc-text">회로를 구성하는 주항들의 최종 조합</div>
+                            
+                            <div class="code-line"><span class="type">int</span> product_count;</div>
+                            <div class="desc-text">총 곱항(AND 게이트) 개수 (최우선 최적화 대상)</div>
+                            
+                            <div class="code-line"><span class="type">int</span> literal_count;</div>
+                            <div class="desc-text">총 리터럴(입력 핀) 개수 (2순위 최적화 대상)</div>
+                            
+                            <div class="code-line"><span class="type">int</span> inverter_count;</div>
+                            <div class="desc-text">총 인버터(NOT 게이트) 개수 (3순위 최적화 대상)</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -165,48 +180,70 @@
 
         <!-- Section 3: Key Algorithms -->
         <section id="algorithms" class="section">
-            <h2 class="section-title">3. 메커니즘 <span class="highlight">Key Algorithms</span></h2>
+            <h2 class="section-title">3. 핵심 알고리즘 메커니즘 <span class="highlight">(Key Algorithms)</span></h2>
             
-            <div class="algo-showcase">
+            <div class="algo-showcase detailed-algo">
                 <!-- Algo 1 -->
                 <div class="algo-item">
                     <div class="algo-visual bitwise-visual">
-                        <div class="bit-row"><code>A: 1 0 1 0</code></div>
-                        <div class="bit-row"><code>B: 1 0 0 0</code></div>
-                        <div class="bit-result"><code>^: 0 0 1 0  (popcount=1)</code></div>
+                        <div class="bit-row"><code>A: 1 0 1 0 (mask: 0 0 0 0)</code></div>
+                        <div class="bit-row"><code>B: 1 0 0 0 (mask: 0 0 0 0)</code></div>
+                        <div class="bit-result"><code>XOR: 0 0 1 0  => popcount=1</code></div>
+                        <div class="bit-merge"><code>Merge => mask: 0 0 1 0</code></div>
                     </div>
                     <div class="algo-content">
                         <h3>초고속 상태 병합 <span>Bitwise Merge</span></h3>
-                        <p>문자열 비교 대신 순수 비트 연산 활용. 캐리 오류 방지를 위해 덧셈(+) 대신 <code>A.mask | diff</code>, <code>A.value & ~new_mask</code> 사용.</p>
+                        <p class="algo-desc">
+                            전통적인 문자열('1', '0', '-') 비교 방식은 오버헤드가 큽니다. 본 알고리즘은 이를 순수 <strong>비트 연산(Bitwise Operation)</strong>으로 대체했습니다.
+                        </p>
+                        <ul class="algo-bullets">
+                            <li><code>popcount(A.value ^ B.value) == 1</code> 이고 <code>A.mask == B.mask</code>일 때 병합 조건 성립.</li>
+                            <li>병합 시 캐리(Carry) 오류를 막기 위해 일반적인 덧셈(+) 연산을 배제합니다.</li>
+                            <li>대신 <code>A.mask | diff</code>, <code>A.value & ~new_mask</code> 와 같은 순수 논리 비트 연산만을 사용하여 매우 빠르고 안전하게 새로운 항을 생성합니다.</li>
+                        </ul>
                     </div>
                 </div>
 
                 <!-- Algo 2 -->
                 <div class="algo-item reverse">
-                    <div class="algo-visual x-visual">
-                        <svg viewBox="0 0 100 100" class="mrv-svg">
-                            <circle cx="50" cy="50" r="40" fill="none" stroke="var(--accent-2)" stroke-width="4" stroke-dasharray="10 5" class="spin"/>
-                            <text x="50" y="55" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">MRV</text>
-                        </svg>
+                    <div class="algo-visual">
+                        <div class="target-board">
+                            <div class="mrv-title">Target: Minterm 열</div>
+                            <div class="mrv-row">Minterm 4 (덮을 수 있는 PI: 2개) - <strong>선택!</strong></div>
+                            <div class="mrv-row dimmed">Minterm 7 (덮을 수 있는 PI: 5개)</div>
+                            <div class="mrv-row dimmed">Minterm 9 (덮을 수 있는 PI: 4개)</div>
+                        </div>
                     </div>
                     <div class="algo-content">
                         <h3>순환 코어 해결 <span>Exact Cover & Algorithm X</span></h3>
-                        <p>덮이지 않은 최소항 중 자신을 덮는 PI가 가장 적은 열(Target) 우선 분기. 검사 마친 후보는 즉시 <code>is_deleted = true</code> 처리하여 중복 완벽 차단.</p>
+                        <p class="algo-desc">
+                            NP-Hard에 해당하는 논리 최적화 문제를 해결하기 위해 Algorithm X 기반의 백트래킹을 적용했습니다.
+                        </p>
+                        <ul class="algo-bullets">
+                            <li>단순한 O/X 식 분기가 아닙니다. 아직 덮이지 않은 최소항 중에서 <strong>자신을 덮을 수 있는 PI가 가장 적은 열(Target Minterm)</strong>을 찾아 우선 분기하는 <strong>MRV(Minimum Remaining Values) 휴리스틱</strong>을 도입했습니다.</li>
+                            <li>분기 후 재귀 호출 시, 이미 검사를 마친 PI 후보는 즉시 <code>is_deleted = true</code>로 마크합니다. 이는 이후 형제 노드 탐색 시 해당 PI가 중복 선택되는 논리적 오류(순열 중복)를 완벽히 차단합니다.</li>
+                        </ul>
                     </div>
                 </div>
 
                 <!-- Algo 3 -->
                 <div class="algo-item">
                     <div class="algo-visual sort-visual">
-                        <div class="bar-chart">
-                            <div class="bar" style="height: 80%; background: var(--accent-1);"><span>Products</span></div>
-                            <div class="bar" style="height: 50%; background: var(--accent-3);"><span>Literals</span></div>
-                            <div class="bar" style="height: 30%; background: var(--accent-4);"><span>Inverters</span></div>
-                        </div>
+                        <div class="sort-step">1. Product 수 (가장 작게)</div>
+                        <div class="sort-step arrow">↓</div>
+                        <div class="sort-step">2. Literal 수 (가장 작게)</div>
+                        <div class="sort-step arrow">↓</div>
+                        <div class="sort-step">3. Inverter 수 (가장 작게)</div>
                     </div>
                     <div class="algo-content">
                         <h3>엄격한 약한 정렬 <span>Strict Weak Ordering</span></h3>
-                        <p>DFS 가지치기 시 하한선 초과(>)시에만 Cut하여 동률 최적해 보존. 3차원 연쇄 정렬을 통해 궁극의 최소 면적 회로 도출.</p>
+                        <p class="algo-desc">
+                            단순히 AND 게이트 수만 줄이는 것이 아니라, 물리적 하드웨어 면적을 궁극적으로 최소화하기 위한 3차원 정렬 알고리즘입니다.
+                        </p>
+                        <ul class="algo-bullets">
+                            <li>DFS 탐색 중 가지치기(Pruning)를 수행할 때, Product 개수가 현재까지 발견된 최적 해의 개수를 <strong>초과(>)할 때만 컷(Cut)</strong>합니다. 이는 동률을 가진 다른 최적 해들을 잃지 않고 모두 보존하기 위함입니다.</li>
+                            <li>C++의 <code>operator<</code> 오버로딩을 통해, 후보군들을 <strong>Product → Literal → Inverter</strong> 개수 순으로 연쇄 정렬하여, 면적이 가장 작은 궁극의 최소 회로 조합을 찾아냅니다.</li>
+                        </ul>
                     </div>
                 </div>
             </div>
@@ -214,54 +251,88 @@
 
         <!-- Section 4: Internal Functions -->
         <section id="functions" class="section dark-section">
-            <h2 class="section-title">4. 내부 <span class="highlight">Functions</span></h2>
+            <h2 class="section-title">4. 내부 함수 설명서 <span class="highlight">(Internal Functions)</span></h2>
+            <p class="section-desc">프로그램의 각 단계를 책임지는 주요 내부 함수들의 세부 역할입니다.</p>
             
-            <div class="func-accordion">
+            <div class="func-accordion presentation-accordion">
+                <!-- Phase 1 -->
                 <div class="func-group">
-                    <button class="accordion-btn">Phase 1: PI 유도 <span>+</span></button>
+                    <button class="accordion-btn"><span>Phase 1: PI 유도 함수군</span> <span class="icon">+</span></button>
                     <div class="accordion-content">
-                        <ul class="func-list">
-                            <li><strong>group_by_onion_count():</strong> 켜진 비트 수(popcount)에 따라 그룹화</li>
-                            <li><strong>merge_terms_generation():</strong> 인접 그룹 간 비트 연산으로 병합 항 생성</li>
-                            <li><strong>generate_all_PIs():</strong> 병합 안될 때까지 무한 반복 → 최종 <code>is_combined == false</code> PI 반환</li>
-                        </ul>
+                        <div class="func-details">
+                            <div class="func-card">
+                                <h4><code>group_by_onion_count()</code></h4>
+                                <p>입력값을 켜진 비트 수(popcount)에 따라 효율적으로 분리 및 그룹화합니다. 이는 병합 대상이 되는 인접 그룹을 빠르게 찾기 위한 전처리 과정입니다.</p>
+                            </div>
+                            <div class="func-card">
+                                <h4><code>merge_terms_generation()</code></h4>
+                                <p>인접한 두 그룹 간의 비트 연산을 수행하여 차이가 1비트인 경우 새로운 병합 항(CombinedTerm)을 생성합니다.</p>
+                            </div>
+                            <div class="func-card">
+                                <h4><code>generate_all_PIs()</code></h4>
+                                <p>더 이상 어떠한 병합도 발생하지 않을 때까지 <code>merge_terms_generation()</code>을 무한 반복합니다. 종료 시 <code>is_combined == false</code>로 남은 항들만 모아 최종 PI 배열을 반환합니다.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
+                <!-- Phase 2 -->
                 <div class="func-group">
-                    <button class="accordion-btn">Phase 2: 주항 표 축소 <span>+</span></button>
+                    <button class="accordion-btn"><span>Phase 2: 주항 표 축소 함수군</span> <span class="icon">+</span></button>
                     <div class="accordion-content">
-                        <ul class="func-list">
-                            <li><strong>reduce_pi_chart():</strong> 표 상태 변화 없을 때까지(Steady-state) 제어</li>
-                            <li><strong>find_and_extract_EPIs():</strong> 해당 열 덮는 PI가 1개인 필수 주항 편입 및 소거</li>
-                            <li><strong>apply_row_dominance():</strong> 완벽히 포함(<code>A ⊇ B</code>)시 하위 호환 행 영구 소거</li>
-                        </ul>
+                        <div class="func-details">
+                            <div class="func-card">
+                                <h4><code>reduce_pi_chart()</code></h4>
+                                <p>표의 상태 변화가 전혀 없을 때까지(Steady-state 도달 시까지) 아래의 축소 함수들을 반복 제어하는 메인 컨트롤러 역할을 합니다.</p>
+                            </div>
+                            <div class="func-card">
+                                <h4><code>find_and_extract_EPIs()</code></h4>
+                                <p>특정 Minterm 열을 덮을 수 있는 PI가 단 1개뿐일 때, 그 PI를 <strong>필수 주항(Essential Prime Implicant)</strong>으로 판별합니다. 이를 확정 배열에 편입시키고 관련된 행과 열을 모두 표에서 소거합니다.</p>
+                            </div>
+                            <div class="func-card">
+                                <h4><code>apply_row_dominance()</code></h4>
+                                <p>다른 행의 커버리지를 완벽히 포함(<code>A ⊇ B</code>)하는 상위 호환 행(A)이 존재할 경우, 불필요한 하위 호환 행(B)을 영구적으로 소거(Dominance Rule)하여 표의 크기를 더욱 줄입니다.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
+                <!-- Phase 3 -->
                 <div class="func-group">
-                    <button class="accordion-btn">Phase 3: 백트래킹 탐색 <span>+</span></button>
+                    <button class="accordion-btn"><span>Phase 3: 백트래킹 탐색 함수군</span> <span class="icon">+</span></button>
                     <div class="accordion-content">
-                        <ul class="func-list">
-                            <li><strong>solve_cyclic_core_target_dfs():</strong> Minterm 타겟팅 기반 분기 한정
+                        <div class="func-details">
+                            <div class="func-card">
+                                <h4><code>solve_cyclic_core_target_dfs()</code></h4>
+                                <p>Minterm 타겟팅 기반의 분기 한정(Branch and Bound) 알고리즘을 수행하는 핵심 DFS 엔진입니다.</p>
                                 <ul>
-                                    <li>가지치기: 현재 비용이 최고 기록 초과 시 즉시 return</li>
-                                    <li>기저 조건: 모든 열 소거 완료 시 후보군 저장</li>
-                                    <li>타겟 분기: MRV 선정 → 백업 → 마크 → 재귀 → 복구 → 배제 마크</li>
+                                    <li><strong>(가지치기)</strong> 현재까지 누적된 회로 비용이 기존 최고 기록을 초과하는 즉시 탐색을 멈추고 <code>return</code> 합니다.</li>
+                                    <li><strong>(기저 조건)</strong> 모든 Minterm 열이 소거 완료되면 <code>SOPCandidate</code> 객체를 생성하여 후보군 벡터에 안전하게 저장합니다.</li>
+                                    <li><strong>(타겟 분기 프로세스)</strong> MRV 휴리스틱으로 타겟 열 선정 → 해당 열을 덮을 수 있는 모든 PI 수집 → 상태 백업 → 해당 PI 선택 및 마크 → 재귀 호출 → 상태 복구(Undo) → 탐색 완료된 PI 배제 마크 순으로 완벽한 상태 관리를 진행합니다.</li>
                                 </ul>
-                            </li>
-                        </ul>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
+                <!-- Phase 4 -->
                 <div class="func-group">
-                    <button class="accordion-btn">Phase 4: 출력 포매팅 <span>+</span></button>
+                    <button class="accordion-btn"><span>Phase 4: 출력 포매팅 함수군</span> <span class="icon">+</span></button>
                     <div class="accordion-content">
-                        <ul class="func-list">
-                            <li><strong>calculate_costs():</strong> mask==0 리터럴, 그중 value==0 인버터로 산출</li>
-                            <li><strong>convert_bit_to_string():</strong> 대수적 역변환. (예: <code>x1x2'x3</code>)</li>
-                            <li><strong>print_final_optimized_sops():</strong> 공동 1위 조합 모두 추출하여 콘솔 출력</li>
-                        </ul>
+                        <div class="func-details">
+                            <div class="func-card">
+                                <h4><code>calculate_costs()</code></h4>
+                                <p>N개의 변수에 대해, 비트 마스크에서 <code>mask == 0</code> (Don't Care가 아님)인 비트 수를 세어 <strong>Literal 수</strong>로 산출하고, 그중 <code>value == 0</code>인 비트 수를 세어 <strong>Inverter 수</strong>로 산출합니다.</p>
+                            </div>
+                            <div class="func-card">
+                                <h4><code>convert_bit_to_string()</code></h4>
+                                <p>산출된 이진 데이터를 사용자가 읽을 수 있는 대수적 문자열로 역변환합니다. 비트 인덱스 <code>i</code>를 <code>x_{i+1}</code> (자릿수 + 1 규칙) 형태의 C++ <code>std::string</code>으로 변환하며, Value가 0이면 <code>x'</code>(Not), 1이면 <code>x</code>(Normal)로 표기합니다.</p>
+                            </div>
+                            <div class="func-card">
+                                <h4><code>print_final_optimized_sops()</code></h4>
+                                <p>수집된 모든 해들을 정렬한 뒤, 3단계 비용이 완전히 동일한 공동 1위의 최적 조합들을 모두 추출하여 최종적으로 콘솔에 깔끔하게 출력합니다.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -269,7 +340,11 @@
     </main>
 
     <footer>
-        <p>Built for Logic Minimization Optimization. Designed to scale.</p>
+        <div class="footer-content">
+            <h2 class="glitch-small" data-text="Logic Minimization Program">Logic Minimization Program</h2>
+            <p>Designed for Ultimate Optimization and Exact Cover Solutions.</p>
+            <p class="copyright">© 2026 L2JASON. All rights reserved.</p>
+        </div>
     </footer>
 
     <script src="script.js"></script>
